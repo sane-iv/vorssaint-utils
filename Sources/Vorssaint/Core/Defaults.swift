@@ -649,6 +649,13 @@ enum DefaultsKey {
     static let quitAppsKeptApps = "quitAppsKeptApps"
     static let cameraPreviewShortcutEnabled = "cameraPreviewShortcutEnabled"
     static let cameraPreviewShortcut = "cameraPreviewShortcut"
+    /// Screen Search's shortcut is its enable key: the first install turns it
+    /// on, and nothing claims the combination before that.
+    static let screenSearchShortcutEnabled = "screenSearchShortcutEnabled"
+    static let screenSearchShortcut = "screenSearchShortcut"
+    /// `ScreenSearchTextProvider` / `ScreenSearchImageProvider` raw values.
+    static let screenSearchTextProvider = "screenSearchTextProvider"
+    static let screenSearchImageProvider = "screenSearchImageProvider"
     static let wallpaperApplyAllDisplays = "wallpaperApplyAllDisplays"
     static let wallpaperFilter = "wallpaperFilter"
     static let wallpaperOwnBookmarks = "wallpaperOwnBookmarks"
@@ -1936,6 +1943,10 @@ enum Defaults {
         DefaultsKey.quitAppsKeptApps: mandatoryAutoQuitExceptionBundleIDs,
         DefaultsKey.cameraPreviewShortcutEnabled: false,
         DefaultsKey.cameraPreviewShortcut: GlobalShortcut.cameraPreviewDefault.storageValue,
+        DefaultsKey.screenSearchShortcutEnabled: false,
+        DefaultsKey.screenSearchShortcut: GlobalShortcut.screenSearchDefault.storageValue,
+        DefaultsKey.screenSearchTextProvider: ScreenSearchTextProvider.fallback.rawValue,
+        DefaultsKey.screenSearchImageProvider: ScreenSearchImageProvider.fallback.rawValue,
         DefaultsKey.wallpaperApplyAllDisplays: true,
         DefaultsKey.wallpaperFilter: "all",
         DefaultsKey.scratchpadShortcutEnabled: false,

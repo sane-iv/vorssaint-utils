@@ -194,6 +194,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         // feature switched off in the hub never even instantiates here.
         FeatureRuntime.shared.syncAtLaunch()
         if !AppFeature.finderNewFile.isAvailable { FinderNewFileService.suspend() }
+        // A Screen Search upload folder outlives its panel only when the app
+        // ended without closing it. Off the main thread: it is a directory scan.
+        let launchedAt = Date()
+        DispatchQueue.global(qos: .utility).async {
+            ScreenSearchUploadFiles.removeLeftovers(createdBefore: launchedAt)
+        }
         if AppFeature.monitorPower.isAvailable, PowerSampler.hasInternalBattery {
             MaxCapacityProbe.shared.refreshIfStale()
         }
@@ -399,6 +405,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         AudioInputDeviceManager.shared.stop()
         // Flushes any scratchpad edit still inside the save debounce.
         ScratchpadService.shared.suspend()
+        // A confirmed Screen Search upload keeps its temporary file only while
+        // its panel is open.
+        ScreenSearchUploadFiles.removeAll()
         // Every macOS shortcut a feature took over goes back now, whichever
         // feature held it; not all of them suspend here.
         SystemShortcutTakeover.restoreAll()

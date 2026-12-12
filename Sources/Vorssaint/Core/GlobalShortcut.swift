@@ -205,6 +205,10 @@ struct GlobalShortcut: Equatable, Hashable {
     // O for "others", beside Quit all on the same layer.
     static let quitAllExceptFrontDefault = GlobalShortcut(keyCode: Int64(kVK_ANSI_O),
                                                               modifiers: [.control, .option, .command])
+    // F for find, on the same control-option-command layer. Registered only
+    // once Screen Search is installed from the Features page.
+    static let screenSearchDefault = GlobalShortcut(keyCode: Int64(kVK_ANSI_F),
+                                                    modifiers: [.control, .option, .command])
     // W for webcam, on the same free control-option-command layer.
     static let cameraPreviewDefault = GlobalShortcut(keyCode: Int64(kVK_ANSI_W),
                                                      modifiers: [.control, .option, .command])
@@ -738,6 +742,7 @@ enum GlobalShortcutRole: CaseIterable, Identifiable {
     case recentCaptures
     case screenshotClipboard
     case cameraPreview
+    case screenSearch
     case radialMenu
     case scratchpad
     case snippetLibrary
@@ -779,6 +784,7 @@ enum GlobalShortcutRole: CaseIterable, Identifiable {
         case .recentCaptures: return DefaultsKey.recentCapturesShortcut
         case .screenshotClipboard: return DefaultsKey.screenshotClipboardShortcut
         case .cameraPreview: return DefaultsKey.cameraPreviewShortcut
+        case .screenSearch: return DefaultsKey.screenSearchShortcut
         case .radialMenu: return DefaultsKey.radialMenuShortcut
         case .scratchpad: return DefaultsKey.scratchpadShortcut
         case .snippetLibrary: return DefaultsKey.snippetLibraryShortcut
@@ -820,6 +826,7 @@ enum GlobalShortcutRole: CaseIterable, Identifiable {
         case .recentCaptures: return .recentCapturesDefault
         case .screenshotClipboard: return .screenshotClipboardDefault
         case .cameraPreview: return .cameraPreviewDefault
+        case .screenSearch: return .screenSearchDefault
         case .radialMenu: return .radialMenuDefault
         case .scratchpad: return .scratchpadDefault
         case .snippetLibrary: return .snippetLibraryDefault
@@ -906,6 +913,7 @@ enum GlobalShortcutRole: CaseIterable, Identifiable {
         case .screenshotClipboard:
             return FeatureStrings.screenshot(L10n.shared.language).editClipboardImage
         case .cameraPreview: return FeatureStrings.cameraPreview(L10n.shared.language).pageTitle
+        case .screenSearch: return FeatureStrings.screenSearch(L10n.shared.language).title
         case .radialMenu: return FeatureStrings.radialMenu(L10n.shared.language).pageTitle
         case .scratchpad: return FeatureStrings.scratchpad(L10n.shared.language).pageTitle
         case .snippetLibrary: return FeatureStrings.snippets(L10n.shared.language).libraryTitle
@@ -976,6 +984,7 @@ enum GlobalShortcutRole: CaseIterable, Identifiable {
         case .recentCaptures: return [DefaultsKey.recentCapturesShortcutEnabled]
         case .screenshotClipboard: return [DefaultsKey.screenshotClipboardShortcutEnabled]
         case .cameraPreview: return [DefaultsKey.cameraPreviewShortcutEnabled]
+        case .screenSearch: return [DefaultsKey.screenSearchShortcutEnabled]
         case .radialMenu: return [DefaultsKey.radialMenuEnabled]
         case .scratchpad: return [DefaultsKey.scratchpadShortcutEnabled]
         case .snippetLibrary: return [DefaultsKey.snippetLibraryEnabled]
@@ -1012,6 +1021,7 @@ enum GlobalShortcutRole: CaseIterable, Identifiable {
              .screenshotClipboard, .screenshotUpload:
             return .screenshot
         case .cameraPreview: return .cameraPreview
+        case .screenSearch: return .screenSearch
         case .radialMenu: return .radialMenu
         case .scratchpad: return .scratchpad
         case .snippetLibrary: return .textSnippets

@@ -195,6 +195,10 @@ struct QuickToolsSettings: View {
                     .settingsFormSectionAnchor(.micMute)
             }
 
+            if AppFeature.screenSearch.isAvailable {
+                ScreenSearchSettingsSection()
+            }
+
             if AppFeature.cameraPreview.isAvailable {
                 Section {
                     Button {

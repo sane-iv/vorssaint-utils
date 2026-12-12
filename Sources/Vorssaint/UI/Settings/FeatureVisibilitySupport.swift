@@ -47,6 +47,7 @@ enum SettingsSectionAnchor: String, CaseIterable, Hashable {
     case quickLauncher
     case quickToggles
     case quitApps
+    case screenSearch
     case screenshot
     case screenshotScrolling
     case screenRecorder
@@ -77,7 +78,8 @@ enum SettingsSectionAnchor: String, CaseIterable, Hashable {
         case .dock, .dockClick, .spacesOrder: return .dock
         case .finderCutPaste, .finderRename, .finderNewFile: return .cutPaste
         case .clipboardHistory, .pastePlain: return .clipboard
-        case .quickLauncher, .quickToggles, .quitApps, .micMute, .cameraPreview, .wallpaper, .scratchpad,
+        case .quickLauncher, .quickToggles, .quitApps, .screenSearch, .micMute, .cameraPreview, .wallpaper,
+             .scratchpad,
              .cleaningMode:
             return .quickTools
         case .screenshot, .screenshotScrolling, .screenRecorder, .colorPicker, .screenOCR, .screenQR:
@@ -402,6 +404,8 @@ extension AppFeature {
             return FeatureSettingsDestination(.quickTools, sectionAnchor: .quickToggles)
         case .quitApps:
             return FeatureSettingsDestination(.quickTools, sectionAnchor: .quitApps)
+        case .screenSearch:
+            return FeatureSettingsDestination(.quickTools, sectionAnchor: .screenSearch)
         case .colorPicker:
             return FeatureSettingsDestination(.screenshot, sectionAnchor: .colorPicker)
         case .screenOCR:
@@ -473,7 +477,7 @@ enum FeatureVisibilitySupport {
         case .cutPaste: return [.finderCutPaste, .finderRename, .finderNewFile]
         case .shelf: return [.shelf]
         case .media: return [.mediaTools]
-        case .quickTools: return [.quickLauncher, .quickToggles, .quitApps, .micMute,
+        case .quickTools: return [.quickLauncher, .quickToggles, .quitApps, .screenSearch, .micMute,
                                   .cameraPreview, .wallpaper, .scratchpad, .cleaningMode]
         case .urlCleaner: return [.urlCleaner]
         case .cleaner: return [.cleaner]

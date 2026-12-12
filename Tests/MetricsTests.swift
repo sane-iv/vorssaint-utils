@@ -105,6 +105,7 @@ struct MetricsTests {
                 ReleaseDigestTests.run(suite)
             }),
             ("repository", { RepositoryFeatureTests.run(suite) }),
+            ("screen-search", { ScreenSearchTests.run(suite) }),
             ("screenshots", {
                 ScreenshotClipboardTests.run(suite)
                 ScreenshotAutoCopyTests.run(suite)

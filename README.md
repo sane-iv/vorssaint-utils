@@ -1,3 +1,12 @@
+> [!IMPORTANT]
+> **Unofficial fork.** This fork carries an experimental Screen Search feature
+> on the `feat/screen-search` branch ([docs](docs/SCREEN-SEARCH.md)). It is not
+> an official Vorssaint build and is not endorsed by the Vorssaint maintainer.
+> Official builds come only from
+> [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils).
+> Anyone distributing a build of this fork must rebrand it as described in
+> [TRADEMARKS.md](TRADEMARKS.md).
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/logo-dark.svg">
